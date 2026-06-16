@@ -116,7 +116,21 @@ Nothing is changed without your approval.
 
 After completion, a detailed report is generated:
 
-text 📊 AI SECURITY & CODE REVIEW COMPLETE  Execution Summary: - Files Analyzed: 42 - Fixes Proposed: 8 - Fixes Accepted by User: 6 - Fixes Rejected by User: 2  🔴 CRITICAL SECURITY FIXES: - [ACCEPTED] api/users.js: Patched NoSQL injection vulnerability.  🟠 BUG FIXES: - [ACCEPTED] app.js: Added null check for user object. 
+```text
+📊 AI SECURITY & CODE REVIEW COMPLETE
+
+Execution Summary:
+- Files Analyzed: 42
+- Fixes Proposed: 8
+- Fixes Accepted by User: 6
+- Fixes Rejected by User: 2
+
+🔴 CRITICAL SECURITY FIXES:
+- [ACCEPTED] api/users.js: Patched NoSQL injection vulnerability.
+
+🟠 BUG FIXES:
+- [ACCEPTED] app.js: Added null check for user object.
+```
 
 Token usage statistics are also displayed.
 
@@ -128,15 +142,22 @@ Token usage statistics are also displayed.
 
 Clone the repository:
 
-bash git clone https://github.com/yourusername/ai-folder-reviewer.git cd ai-folder-reviewer 
+```bash
+git clone https://github.com/yourusername/ai-folder-reviewer.git
+cd ai-folder-reviewer
+```
 
 Install dependencies:
 
-bash npm install 
+```bash
+npm install
+```
 
 Launch Extension Development Host:
 
-bash F5 
+```text
+F5
+```
 
 ---
 
@@ -146,7 +167,11 @@ On first run, the extension will ask for a Gemini API Key.
 
 The key is securely stored in VS Code settings:
 
-json {   "aiFolderReviewer.geminiApiKey": "YOUR_API_KEY" } 
+```json
+{
+  "aiFolderReviewer.geminiApiKey": "YOUR_API_KEY"
+}
+```
 
 Get an API key from:
 
@@ -161,11 +186,15 @@ https://aistudio.google.com/
 1. Open a project in VS Code.
 2. Open Command Palette:
 
-text Ctrl + Shift + P 
+```text
+Ctrl + Shift + P
+```
 
 3. Run:
 
-text AI Folder Reviewer: Review Folder 
+```text
+AI Folder Reviewer: Review Folder
+```
 
 ---
 
@@ -174,7 +203,9 @@ text AI Folder Reviewer: Review Folder
 1. Right-click any folder in Explorer.
 2. Select:
 
-text AI Folder Reviewer: Review Folder 
+```text
+AI Folder Reviewer: Review Folder
+```
 
 The extension will analyze only the selected folder.
 
@@ -182,13 +213,36 @@ The extension will analyze only the selected folder.
 
 ## 🛠 Architecture
 
-text VS Code Extension         │         ▼  Gemini AI Agent         │         ├── list_files()         ├── read_file()         └── write_file()                 │                 ▼          VS Code Diff View                 │         Accept / Reject                 │                 ▼          Apply Changes 
+```text
+VS Code Extension
+        │
+        ▼
+ Gemini AI Agent
+        │
+        ├── list_files()
+        ├── read_file()
+        └── write_file()
+                │
+                ▼
+         VS Code Diff View
+                │
+        Accept / Reject
+                │
+                ▼
+         Apply Changes
+```
 
 ---
 
 ## 📂 Project Structure
 
-text . ├── extension.js ├── package.json ├── README.md └── node_modules/ 
+```text
+.
+├── extension.js
+├── package.json
+├── README.md
+└── node_modules/
+```
 
 ---
 
@@ -198,7 +252,9 @@ text . ├── extension.js ├── package.json ├── README.md └─�
 
 The extension tracks reviewed files using:
 
-js const processedFiles = new Set(); 
+```js
+const processedFiles = new Set();
+```
 
 Rejected files cannot be modified again during the same session.
 
@@ -208,7 +264,9 @@ Rejected files cannot be modified again during the same session.
 
 AI-generated changes are written to temporary files first:
 
-text /tmp/ai-fix-* 
+```text
+/tmp/ai-fix-*
+```
 
 This prevents accidental overwrites.
 
