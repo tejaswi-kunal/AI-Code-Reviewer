@@ -2,12 +2,25 @@
   "name": "ai-folder-reviewer",
   "displayName": "AI Code Reviewer",
   "description": "Reviews workspace folders using Gemini AI.",
-  "version": "0.0.1",
-  "publisher": "Tejaswi Kunal",
+  "version": "1.0.0",
+  "publisher": "tejaswi-kunal",
   "repository": {
     "type": "git",
     "url": "https://github.com/tejaswi-kunal/AI-Code-Reviewer" 
   },
+  "license": "MIT",
+  "homepage": "https://github.com/tejaswi-kunal/AI-Code-Reviewer",
+  "bugs": {
+    "url": "https://github.com/tejaswi-kunal/AI-Code-Reviewer/issues"
+  },
+  "keywords": [
+    "ai",
+    "gemini",
+    "security",
+    "code-review",
+    "vscode"
+  ],
+  "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.80.0"
   },
