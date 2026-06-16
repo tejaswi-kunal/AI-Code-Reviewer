@@ -1,0 +1,46 @@
+{
+  "name": "ai-folder-reviewer",
+  "displayName": "AI Code Reviewer",
+  "description": "Reviews workspace folders using Gemini AI.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Linters"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCommand:ai-folder-reviewer.reviewFolder"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ai-folder-reviewer.reviewFolder",
+        "title": "AI: Review Current Folder"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "ai-folder-reviewer.reviewFolder",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Folder Reviewer",
+      "properties": {
+        "aiFolderReviewer.geminiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Enter your Google Gemini API Key. (Starts with AIza...)"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@google/genai": "^2.8.0"
+  }
+}
